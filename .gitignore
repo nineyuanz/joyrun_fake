@@ -1,7 +1,5 @@
 # ── 凭证：含 uid/sid 会话，绝不能进仓库 ──────────────────────────
-joyrun_login.json
-joyrun_login_*.json
-!joyrun_login.example.json
+joyrun_login*.json
 *.session
 
 # ── 生成物 ──────────────────────────────────────────────────────

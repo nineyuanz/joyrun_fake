@@ -86,7 +86,7 @@ adb shell su -c "strings /data/data/co.runner.app/files/mmkv/run_log | grep -o '
 adb shell su -c "strings /data/data/co.runner.app/files/mmkv/run_log | grep -o '\"uid\":\"[^\"]*\"'"
 ```
 
-写入 `joyrun_login.json`（参考 `joyrun_login.example.json`）：
+写入 `joyrun_login.json`（`joyrun login` / `joyrun-relogin` 登录成功后会自动生成）：
 
 ```json
 {"uid": 12345678, "sid": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}

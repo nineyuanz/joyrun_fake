@@ -5,6 +5,12 @@
 
 ## [Unreleased]
 
+### Removed
+
+- `requirements.txt` / `requirements-dev.txt`：依赖唯一来源为 `pyproject.toml`
+  （使用 `pip install -e .`，开发用 `pip install -e ".[dev]"`）。
+- `joyrun_login.example.json`：格式已在 `docs/protocol.md` 说明，登录命令会自动生成该文件。
+
 ## [0.2.0] - 2026-11-29
 
 ### Changed

@@ -2,9 +2,6 @@ include LICENSE
 include README.md
 include CHANGELOG.md
 include CONTRIBUTING.md
-include requirements.txt
-include requirements-dev.txt
-include joyrun_login.example.json
 
 recursive-include src *.py
 recursive-include docs *.md
