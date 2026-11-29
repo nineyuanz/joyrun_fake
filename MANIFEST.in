@@ -8,6 +8,7 @@ include joyrun_login.example.json
 
 recursive-include src *.py
 recursive-include docs *.md
+prune docs/agents
 recursive-include tests *.py
 
 global-exclude __pycache__
