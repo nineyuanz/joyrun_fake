@@ -442,24 +442,6 @@ class FakeRun:
         # 配速→步频经验: 5:00→178, 6:00→170, 7:00→162
         return max(155.0, min(185.0, 190.0 - (ref_pace - 5.0) * 8.0))
 
-    def _build_track(self, n_loops):
-        src = self.ref_points
-        if len(src) < 8:
-            raise RuntimeError("模板记录没有可用的轨迹点（可能是跑步机/室内记录）")
-        # 每圈点数按"模板一圈时长/采样间隔"对齐
-        pts_per_loop = max(len(src), 1)
-        out = []
-        for lp in range(n_loops):
-            # 每圈整体错位一点，避免圈圈完全重合
-            off = random.uniform(-0.00004, 0.00004)
-            for i in range(pts_per_loop):
-                idx = (i + lp * 3) % len(src)          # 起始错位
-                la, lo = src[idx]
-                la += self.shift[0] + off + random.uniform(-2.5e-5, 2.5e-5)
-                lo += self.shift[1] + off + random.uniform(-2.5e-5, 2.5e-5)
-                out.append((la, lo))
-        return out
-
     def _ar1(self, n, sigma, rho=0.88):
         """一阶自回归噪声 AR(1)。真实 GPS/配速/心率误差是**时间相关**的平滑漂移，
         逐点独立白噪声是合成数据最容易被识别的特征（频谱是平的，真实信号是低频主导）。"""
@@ -1123,6 +1105,3 @@ def _cache(key):
     except FileNotFoundError:
         return None
 
-
-if __name__ == "__main__":
-    main()

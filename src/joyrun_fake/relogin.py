@@ -129,6 +129,3 @@ def main():
             print(f"[*] 已回滚旧会话 {bak} → {cache}")
         sys.exit(1)
 
-
-if __name__ == "__main__":
-    main()

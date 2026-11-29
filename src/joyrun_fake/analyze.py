@@ -68,6 +68,3 @@ def main():
         print(f"{i:4d} {S['seg'][i]:7.1f} {S['dts'][i]:6.1f} {S['v_raw'][i]:7.2f} "
               f"{c:8.4f} {lat:8.2f} {jmp:8.2f}")
 
-
-if __name__ == "__main__":
-    main()

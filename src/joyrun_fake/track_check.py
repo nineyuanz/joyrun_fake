@@ -15,7 +15,7 @@ track_check.py — 跑步轨迹「人类可跑性」校验
   8. 距离/时长自洽
 
 用法：
-    from track_check import check_track, check_payload
+    from joyrun_fake.track_check import check_track, check_payload
     rep = check_payload(payload)
     rep.ok / rep.metrics / rep.issues
 """
@@ -340,21 +340,3 @@ def parse_durations_ex(s, total_second=None):
 def parse_durations(s, total_second=None):
     return parse_durations_ex(s, total_second)[0]
 
-
-# 兼容旧调用方
-_parse_content = parse_content
-_parse_durations = parse_durations
-
-
-if __name__ == "__main__":
-    import sys
-    for path in sys.argv[1:]:
-        for enc in ("utf-8", "gbk"):
-            try:
-                with open(path, encoding=enc) as f:
-                    rec = json.load(f)
-                break
-            except UnicodeDecodeError:
-                continue
-        print(f"\n### {path}")
-        print(check_payload(rec))

@@ -344,13 +344,10 @@ def check_route(pts, radius_m=None, off_net_m=18.0, max_bld=0, max_water=0,
     return rep
 
 
-def check_geo(payload, **kw):
+def check_payload(payload, **kw):
+    """payload → 地理校验报告（content 点串交给 check_route）。"""
     from .track_check import parse_content
     return check_route(parse_content(payload.get("content", "")), **kw)
-
-
-# 兼容旧调用方
-check_payload = check_geo
 
 
 # ────────────────────────── 找真实跑道 ──────────────────────────
@@ -496,18 +493,3 @@ out geom;"""
         json.dump(out, f, ensure_ascii=False)
     return out
 
-
-if __name__ == "__main__":
-    import sys
-
-    from .track_check import parse_content
-    for path in sys.argv[1:]:
-        for enc in ("utf-8", "gbk"):
-            try:
-                with open(path, encoding=enc) as f:
-                    rec = json.load(f)
-                break
-            except UnicodeDecodeError:
-                continue
-        print(f"\n### {path}")
-        print(check_route(parse_content(rec.get("content", ""))))

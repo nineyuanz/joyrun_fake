@@ -5,7 +5,7 @@
 ## 环境
 
 - Python 3.9+
-- 一条命令装齐（含 dev 依赖和 `joyrun` 命令）：`pip install -e ".[dev]"`
+- 一条命令装齐（含 dev 依赖和 `joyrun` 系列命令）：`pip install -e ".[dev]"`
 
 ## 开发流程
 
@@ -13,9 +13,8 @@
 git checkout -b feat/your-topic
 
 # 改代码
-pytest                 # 离线测试，不触网
-ruff check .           # 静态检查
-ruff format --check .  # 格式检查（可选）
+pytest         # 离线测试，不触网
+ruff check .   # 静态检查（CI 卡的就是这两条）
 
 git commit -m "feat: ..."
 ```
@@ -26,14 +25,14 @@ git commit -m "feat: ..."
 
 - 保持现有风格：中文注释、模块级 docstring、CLI 用 `argparse` 子命令。
 - 物理量计算只允许有一个实现。逐段物理量统一走 `track_check.track_series()`，
-  诊断脚本只负责展示，不得复制一份公式。
+  诊断模块只负责展示，不得复制一份公式。
 - 新增校验维度时，同时给出阈值来源（生理/物理依据）和误报边界。
 - 不引入重型依赖。网络请求只允许 `requests`；几何计算用标准库。
 - 改动协议字段时，同步更新 `docs/protocol.md`。
 
 ## 隐私与凭证
 
-- **绝不提交** `joyrun_login.json`、`uid`、`sid`、真机 IMEI、手机号、抓包原文。
+- **绝不提交** `joyrun_login*.json`、`.joyrun_device`、`uid`、`sid`、真机 IMEI、手机号、抓包原文。
 - 设备指纹与盐值通过 `JOYRUN_*` 环境变量覆盖，不要写死真机值。
 - 测试数据使用合成坐标与假账号。
 

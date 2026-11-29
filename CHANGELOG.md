@@ -10,6 +10,10 @@
 - `requirements.txt` / `requirements-dev.txt`：依赖唯一来源为 `pyproject.toml`
   （使用 `pip install -e .`，开发用 `pip install -e ".[dev]"`）。
 - `joyrun_login.example.json`：格式已在 `docs/protocol.md` 说明，登录命令会自动生成该文件。
+- 包内残留的脚本时代代码：`FakeRun._build_track`（从未被调用，且是「圈间瞬移」
+  bug 的旧实现）、`geo_math.on_segment`、`track_check` 的 `_parse_content` /
+  `_parse_durations` 兼容别名，以及各模块尾部的 `__main__` 入口
+  （统一走 `joyrun` / `python -m joyrun_fake`）。
 
 ## [0.2.0] - 2026-11-29
 

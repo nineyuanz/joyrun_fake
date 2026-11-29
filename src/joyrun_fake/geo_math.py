@@ -56,12 +56,6 @@ def orient(p, q, r):
     return 0 if abs(v) < 1e-12 else (1 if v > 0 else -1)
 
 
-def on_segment(p, a, b):
-    """p 是否落在线段 ab 的包围盒内（配合 orient==0 判共线点）"""
-    return (min(a[0], b[0]) - 1e-12 <= p[0] <= max(a[0], b[0]) + 1e-12 and
-            min(a[1], b[1]) - 1e-12 <= p[1] <= max(a[1], b[1]) + 1e-12)
-
-
 def seg_cross(a, b, c, d):
     """两线段**严格相交**。
 
