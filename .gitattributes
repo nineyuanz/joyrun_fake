@@ -1,0 +1,11 @@
+* text=auto eol=lf
+
+*.py   text
+*.md   text
+*.json text
+*.yml  text
+*.yaml text
+*.gpx  text
+*.png  binary
+*.jpg  binary
+*.zip  binary

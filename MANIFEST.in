@@ -1,0 +1,19 @@
+include LICENSE
+include README.md
+include CHANGELOG.md
+include CONTRIBUTING.md
+include CODE_OF_CONDUCT.md
+include SECURITY.md
+include GLOSSARY.md
+include requirements.txt
+include requirements-dev.txt
+include joyrun_login.example.json
+include relogin.py
+
+recursive-include docs *.md
+recursive-include tests *.py
+
+global-exclude __pycache__
+global-exclude *.py[cod]
+global-exclude .DS_Store
+global-exclude *.log

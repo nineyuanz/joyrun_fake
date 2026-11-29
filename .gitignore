@@ -1,0 +1,39 @@
+# ── 凭证：含 uid/sid 会话，绝不能进仓库 ──────────────────────────
+joyrun_login.json
+joyrun_login_*.json
+!joyrun_login.example.json
+*.session
+
+# ── 生成物 ──────────────────────────────────────────────────────
+fake_payload.json
+_smoke_payload.json
+joyrun_ref.json
+*.gpx
+
+# ── OSM 查询缓存 ────────────────────────────────────────────────
+.osm_cache/
+
+# ── Python ──────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ── 编辑器 / 系统 ───────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ── 日志 ────────────────────────────────────────────────────────
+*.log
+joyrun_login*.prev.json
+.joyrun_device

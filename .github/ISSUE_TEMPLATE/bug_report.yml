@@ -1,0 +1,48 @@
+name: Bug 报告
+description: 报告可复现的缺陷
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先搜索已有 issue。**uid、sid、手机号、设备标识、抓包原文请打码**。
+
+  - type: textarea
+    id: what
+    attributes:
+      label: 现象
+      description: 实际发生了什么，期望是什么。
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤
+      description: 完整命令（凭证打码）、输入文件特征、执行环境。
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: report
+    attributes:
+      label: 校验报告 / 错误输出
+      description: 贴 `track_check` / `geo_check` 报告，或服务端 `ret` / `msg`。
+      render: text
+
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 提交哈希或 release 版本
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: 环境
+      description: Python 版本、操作系统、悦跑圈 App 版本
+    validations:
+      required: true
