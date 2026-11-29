@@ -6,7 +6,7 @@
 
 - **uid / sid**：悦跑圈账号 ID 与登录会话 ID。`sid` 会因手机端重新登录而失效。
 - **ypcookie**：会话请求头，格式 `uid=<uid>&sid=<sid>`，uid 在前。
-- **`_sign`**：5.47 上传请求的唯一签名头，算法见 `joyrun.sign_params`。
+- **`_sign`**：5.47 上传请求的唯一签名头，算法见 `joyrun_fake.cli.sign_params`。
 - **SALT_V1 / SALT_V2**：旧 body 签名盐与 5.47 `_sign` 盐。V2 由 `libsign.so`
   的 `getSecret()` 返回。
 - **APP_DEV_INFO**：设备指纹头，`Android#版本#机型#系统#设备ID#uid#渠道`。
@@ -16,13 +16,13 @@
 
 - **会话缓存**：`joyrun_login.json`（`JOYRUN_LOGIN_CACHE` 可改路径），
   内容 `{"uid": ..., "sid": "..."}`，已登录即免再验码。
-- **备份（.prev.json）**：`relogin.py` 换号前把旧缓存复制为
+- **备份（.prev.json）**：`joyrun-relogin` 换号前把旧缓存复制为
   `joyrun_login.prev.json`，`--rollback` 可还原。
-- **relogin**：换手机号登录脚本：备份 → 验码登录 → 拉记录自检 → 失败自动回滚。
-- **多账号**：`relogin.py --cache` 各存各的缓存文件，使用时切
+- **relogin**：换手机号登录命令：备份 → 验码登录 → 拉记录自检 → 失败自动回滚。
+- **多账号**：`joyrun-relogin --cache` 各存各的缓存文件，使用时切
   `JOYRUN_LOGIN_CACHE`。
-- **设备指纹持久化**：`JOYRUN_IMEI` 建议自生成随机 16 位 hex 且长期稳定；
-  频繁换 ID 或多号共用同一 ID 都是风控信号。
+- **设备指纹持久化**：首次运行自动生成 16 位 hex 落盘 `.joyrun_device`，
+  `JOYRUN_IMEI` 可覆盖；频繁换 ID 或多号共用同一 ID 都是风控信号。
 
 ## 记录字段
 

@@ -1,6 +1,6 @@
-"""relogin.py 纯函数单测：手机号/会话脱敏与备份路径推导。"""
+"""joyrun_fake.relogin 纯函数单测：手机号/会话脱敏与备份路径推导。"""
 
-import relogin
+from joyrun_fake import relogin
 
 
 def test_mask_short_untouched():

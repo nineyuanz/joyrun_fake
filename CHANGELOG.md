@@ -5,20 +5,18 @@
 
 ## [Unreleased]
 
-### Added
-
-- `relogin.py`：换手机号登录，旧会话自动备份（`joyrun_login.prev.json`）、
-  登录失败自动回滚、登录后拉 `userRunList.aspx` 自检，支持 `--cache` 多号并存。
-- `tests/test_relogin.py`：relogin 纯函数（脱敏、备份路径）单测。
-
-### Fixed
-
-- 登录请求缺 `APPVERSION / MODELTYPE / SYSVERSION / APP_DEV_INFO` 头，
-  `//user/login/phonecode` 直接返回 `ret=102`。设备/版本头现在与登录态解耦，
-  未登录也发送。
+## [0.2.0] - 2026-11-29
 
 ### Changed
 
+- **项目结构重构为 `src/joyrun_fake` 包布局**，根目录只留 README / CHANGELOG /
+  CONTRIBUTING / LICENSE。模块更名：`joyrun.py` → `cli.py`，
+  `analyze_track.py` → `analyze.py`；`GLOSSARY.md` 移入 `docs/`，
+  `SECURITY.md`、`CODE_OF_CONDUCT.md` 移入 `.github/`。
+- **CLI 入口改为三个安装命令**：`joyrun`（原 `python joyrun.py`）、
+  `joyrun-relogin`（原 `python relogin.py`）、`joyrun-analyze`
+  （原 `python analyze_track.py`）；`python -m joyrun_fake` 等价可用。
+  安装方式从「装依赖后直接跑脚本」改为 `pip install -e .`。
 - **`stepcontent` 第二值改为「该段米数」**。实测 22 条真机记录 `Σ第二值 / meter`
   落在 0.89~0.99，`Σ第二值 / second` 在 2.3~3.1 乱跳，单位只能是米
   （`[14, 13.86]` = 14 步走 13.86m = 168spm；按秒算 60spm 跑不出来）。
@@ -27,16 +25,30 @@
   校验真实 runrecord 时按「Σ第二值 ≈ second 判秒，否则按米均分」自动识别，
   并对相邻重复坐标去重，避免稀疏采样造成的假 `SPEED_MIN` / `R_MIN`。
 
+### Added
+
+- `joyrun-relogin`：换手机号登录，旧会话自动备份（`joyrun_login.prev.json`）、
+  登录失败自动回滚、登录后拉 `userRunList.aspx` 自检，支持 `--cache` 多号并存。
+- 设备 ID 自动落盘：首次运行生成 16 位 hex 写入 `.joyrun_device`（权限 600），
+  优先级 `JOYRUN_IMEI` > 设备文件 > 新生成，可用 `JOYRUN_DEVICE_FILE` 改路径。
+- `tests/test_relogin.py`：relogin 纯函数（脱敏、备份路径）单测。
+
+### Fixed
+
+- 登录请求缺 `APPVERSION / MODELTYPE / SYSVERSION / APP_DEV_INFO` 头，
+  `//user/login/phonecode` 直接返回 `ret=102`。设备/版本头现在与登录态解耦，
+  未登录也发送。
+
 ### Docs
 
+- 全部文档命令改为 `joyrun` CLI 风格；README 加 CI 徽章与真实仓库地址。
 - `validation.md`：补段时长来源（`durations` 与单位自动识别），
   「真 bug 复盘」新增第 4 例（stepcontent 单位误判）。
-- `usage.md`：新增「设备指纹建议」（自生成稳定随机 `JOYRUN_IMEI`）。
+- `usage.md`：设备指纹一节改为自动落盘机制说明。
 - `protocol.md`：「获取 uid/sid」补三条协议结论——无发码接口（40+ 路径探测
   未命中）、登录用空会话签名、未注册号验码即注册。
 - `GLOSSARY.md`：新增「会话管理」术语组（会话缓存、备份/回滚、多账号、
   设备指纹持久化）。
-- `README.md`：特性列表补会话管理；`JOYRUN_IMEI` 行加指纹稳定建议链接。
 
 ## [0.1.0] - 2026-11-10
 

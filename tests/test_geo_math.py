@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from geo_math import (
+from joyrun_fake.geo_math import (
     bearing_rad,
     haversine_m,
     percentiles,

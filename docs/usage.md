@@ -3,30 +3,29 @@
 ## 安装
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/nineyuanz/joyrun_fake.git
 cd joyrun_fake
-pip install -r requirements.txt
-
-# 可选：可编辑安装，获得 `joyrun` 命令
 pip install -e .
 ```
 
-不安装也能用：`python joyrun.py ...`。
+装完获得三个命令：`joyrun`（主 CLI）、`joyrun-relogin`（换号登录）、
+`joyrun-analyze`（轨迹诊断）。不想装也可以用
+`PYTHONPATH=src python -m joyrun_fake <同样的参数>` 代替 `joyrun`。
 
 ## 基本流程
 
 ```bash
 # 1) 登录（三选一）
-python joyrun.py login --phone 13800000000 --code 1234
+joyrun login --phone 13800000000 --code 1234
 # 换号登录（自动备份旧会话，失败回滚）：
-python relogin.py --phone 13900000000 --code 123456
+joyrun-relogin --phone 13900000000 --code 123456
 # 或直接写 joyrun_login.json：{"uid": ..., "sid": "..."}
 
 # 2) 导出历史记录做模板
-python joyrun.py export --out joyrun_ref.json
+joyrun export --out joyrun_ref.json
 
 # 3) 生成并上传
-python joyrun.py fake --ref joyrun_ref.json --fid 100000001 \
+joyrun fake --ref joyrun_ref.json --fid 100000001 \
     --distance 5.2 --pace 5.8 --start "2026-11-08 07:12" \
     --loops 13 --shift 0.0021,0.0035 --upload
 ```
@@ -34,7 +33,7 @@ python joyrun.py fake --ref joyrun_ref.json --fid 100000001 \
 没有历史记录时用合成操场轨迹：
 
 ```bash
-python joyrun.py fake --synthetic --distance 5.0 --pace 5.5 \
+joyrun fake --synthetic --distance 5.0 --pace 5.5 \
     --start "2026-11-07 07:30" --lat 39.9855 --lon 116.3066 --upload
 ```
 
@@ -46,14 +45,14 @@ python joyrun.py fake --synthetic --distance 5.0 --pace 5.5 \
 本项目只有验码接口（`//user/login/phonecode`），没有发码接口。
 
 ```bash
-python relogin.py --phone 13900000000 --code 123456
-python relogin.py                 # 交互输入，验证码不回显到 shell 历史
-python relogin.py --rollback      # 退回上一次备份的 uid/sid
+joyrun-relogin --phone 13900000000 --code 123456
+joyrun-relogin                 # 交互输入，验证码不回显到 shell 历史
+joyrun-relogin --rollback      # 退回上一次备份的 uid/sid
 ```
 
-`relogin.py` 与 `joyrun.py login` 的差别：
+`joyrun-relogin` 与 `joyrun login` 的差别：
 
-| 项 | `joyrun.py login` | `relogin.py` |
+| 项 | `joyrun login` | `joyrun-relogin` |
 |---|---|---|
 | 旧会话 | 直接覆盖 | 备份到 `joyrun_login.prev.json` |
 | 登录失败 | 缓存已被覆盖 | 自动回滚备份 |
@@ -65,18 +64,18 @@ python relogin.py --rollback      # 退回上一次备份的 uid/sid
 
 ## 设备指纹建议
 
-`JOYRUN_IMEI` 默认是全零占位值——**所有用默认值的人共享同一个"设备"**，对风控
-是个显眼信号。建议自己生成一个随机 16 位 hex，并长期保持稳定：
+App 侧那个"imei"位（`APP_DEV_INFO` 第 5 段）是首次启动随机生成的 16 位 hex
+持久化 ID，不是真 IMEI。工具**首次运行时自动生成并落盘** `.joyrun_device`
+（权限 600，已被 gitignore），之后长期复用，优先级：
 
-```bash
-python -c "import secrets; print(secrets.token_hex(8))"
-
-# Windows（永久生效，重开终端）
-setx JOYRUN_IMEI "上面生成的值"
-
-# Linux / macOS
-echo 'export JOYRUN_IMEI="上面生成的值"' >> ~/.bashrc
 ```
+JOYRUN_IMEI 环境变量 > .joyrun_device 文件 > 首次运行新生成
+```
+
+一般什么都不用做。需要干预的场景：
+
+- 想固定一个已知值：`JOYRUN_IMEI=16位hex`，或直接写 `.joyrun_device` 文件
+- 换缓存目录跑多套身份：`JOYRUN_DEVICE_FILE=路径` 分开落盘
 
 两个方向都危险：设备 ID 频繁变化（一台设备天天换身份），或多个账号共用同一 ID
 （一台"设备"跑出 N 个人）。正确姿势是**一台设备一个随机值，长期不变**；
@@ -108,7 +107,7 @@ echo 'export JOYRUN_IMEI="上面生成的值"' >> ~/.bashrc
 
 ```bash
 # 高德/腾讯地图拾取的是 GCJ02，加 --gcj 自动转 WGS84
-python joyrun.py fake --synthetic --distance 3.0 --pace 6.0 \
+joyrun fake --synthetic --distance 3.0 --pace 6.0 \
     --start "2026-11-08 07:00" \
     --lat 22.5388 --lon 114.0602 --gcj \
     --radius-m 80 --city 深圳市 --province 广东省 \
@@ -122,7 +121,7 @@ python joyrun.py fake --synthetic --distance 3.0 --pace 6.0 \
 跑道中心 WGS84 ≈ `22.52897, 114.03204`，直道南北向：
 
 ```bash
-python joyrun.py fake --synthetic --distance 5.2 --pace 5.7 \
+joyrun fake --synthetic --distance 5.2 --pace 5.7 \
     --start "2026-11-08 06:30" \
     --lat 22.52897 --lon 114.03204 --radius-m 36.5 --rotate-deg 90 \
     --city 深圳市 --province 广东省 --no-alt --no-hr --upload
@@ -135,7 +134,7 @@ python joyrun.py fake --synthetic --distance 5.2 --pace 5.7 \
 公园绕圈、街道跑用 GPX 最准：
 
 ```bash
-python joyrun.py fake --distance 5.0 --pace 5.5 --start "2026-11-08 07:00" \
+joyrun fake --distance 5.0 --pace 5.5 --start "2026-11-08 07:00" \
     --track-gpx 我的路线.gpx --gcj --upload
 ```
 
@@ -147,10 +146,10 @@ GPX 可从高德、两步路、Strava 导出。`--gcj` 表示 GPX 是 GCJ02 坐�
 
 ```bash
 # 列出附近的 OSM 跑道/场地
-python joyrun.py tracks --lat 22.52897 --lon 114.03204 --radius 1200
+joyrun tracks --lat 22.52897 --lon 114.03204 --radius 1200
 
 # 生成时自动吸附
-python joyrun.py fake --synthetic --snap --lat 22.5285 --lon 114.0318 \
+joyrun fake --synthetic --snap --lat 22.5285 --lon 114.0318 \
     --distance 5.2 --pace 5.7 --start "2026-11-08 06:30" \
     --city 深圳市 --province 广东省 --upload
 ```
@@ -174,7 +173,7 @@ python joyrun.py fake --synthetic --snap --lat 22.5285 --lon 114.0318 \
 ## 校验已有记录
 
 ```bash
-python joyrun.py check fake_payload.json          # 物理可跑性
-python joyrun.py check fake_payload.json --geo    # 物理 + 地理
-python joyrun.py check joyrun_ref.json            # 逐条校验导出的历史记录
+joyrun check fake_payload.json          # 物理可跑性
+joyrun check fake_payload.json --geo    # 物理 + 地理
+joyrun check joyrun_ref.json            # 逐条校验导出的历史记录
 ```

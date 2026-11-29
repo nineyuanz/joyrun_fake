@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-joyrun.py — 悦跑圈跑步记录生成 / 上传工具
+joyrun_fake.cli — 悦跑圈跑步记录生成 / 上传工具
 =========================================
 原理：悦跑圈 App 跑步结束后通过 POST /po.aspx 把 runrecord 上传到服务端，
      请求用 MD5 签名鉴权（无额外设备绑定强校验）。本脚本完整复刻该协议：
@@ -10,9 +10,9 @@ joyrun.py — 悦跑圈跑步记录生成 / 上传工具
      4) 签名后上传，记录即出现在 App 的历史列表中
 
 用法（示例见 README.md）:
-    python joyrun.py login  --phone 13800000000 --code 1234
-    python joyrun.py export --out ref.json
-    python joyrun.py fake   --ref ref.json --fid 100000001 --distance 5.2 \
+    joyrun login --phone 13800000000 --code 1234
+    joyrun export --out ref.json
+    joyrun fake --ref ref.json --fid 100000001 --distance 5.2 \
         --pace 5.8 --start "2026-11-08 07:12" --loops 13 --shift 0.0021,0.0035 \
         --upload
 """
@@ -30,20 +30,12 @@ from urllib.parse import quote
 
 import requests
 
-from geo_math import M_PER_DEG_LAT, bearing_rad, haversine_m, m_per_deg_lon
-
-try:                                   # 轨迹可跑性校验（同目录模块）
-    from track_check import check_payload as track_check_payload
-except Exception:                      # 单独拷走 joyrun.py 时不致命
-    track_check_payload = None
-
-try:                                   # 地理可行性校验（需要联网查 OSM）
-    from geo_check import check_payload as geo_check_payload
-except Exception:
-    geo_check_payload = None
+from . import __version__
+from .geo_check import check_payload as geo_check_payload  # 地理可行性校验（联网查 OSM）
+from .geo_math import M_PER_DEG_LAT, bearing_rad, haversine_m, m_per_deg_lon
+from .track_check import check_payload as track_check_payload  # 轨迹可跑性校验
 
 BASE_URL = "https://api.thejoyrun.com"
-VERSION = "0.1.0"
 
 # 盐值可通过环境变量覆盖，便于协议版本变化时无需改代码。
 SALT_V1 = os.environ.get(
@@ -845,7 +837,7 @@ def synthetic_ref(lat=39.9855, lon=116.3066, n=240, pace=6.0,
 # ────────────────────────── CLI ──────────────────────────
 def main():
     ap = argparse.ArgumentParser(description="悦跑圈跑步记录生成 / 上传工具")
-    ap.add_argument("--version", action="version", version=f"joyrun-fake {VERSION}")
+    ap.add_argument("--version", action="version", version=f"joyrun-fake {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p = sub.add_parser("login", help="短信验证码登录，缓存 uid/sid")
@@ -927,7 +919,7 @@ def main():
         return
 
     if args.cmd == "tracks":
-        from geo_check import find_tracks
+        from .geo_check import find_tracks
         try:
             ts = find_tracks(args.lat, args.lon, radius_m=args.radius)
         except Exception as e:
@@ -990,7 +982,7 @@ def main():
         # —— 吸附到 OSM 真实场地：避免把操场画在街区/楼顶 ——
         if args.snap and exact:
             try:
-                from geo_check import find_tracks
+                from .geo_check import find_tracks
                 cands = find_tracks(args.lat, args.lon, radius_m=args.snap_radius)
                 if cands:
                     # 优先"跑道本体"，避免把 400m 跑道铺到足球场/外框上

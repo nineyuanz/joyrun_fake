@@ -19,7 +19,7 @@
 | 记录详情 | `POST /Run/GetInfo.aspx {fid, wgs: 1}` |
 | 坐标系 | WGS84（`wgs=1`）；高德/腾讯坐标是 GCJ02，需纠偏 |
 
-签名实现见 `joyrun.py::sign_params`：
+签名实现见 `joyrun_fake/cli.py::sign_params`：
 
 ```python
 def sign_params(params, uid, sid, salt):
@@ -95,7 +95,7 @@ adb shell su -c "strings /data/data/co.runner.app/files/mmkv/run_log | grep -o '
 其它方式：
 
 ```bash
-python joyrun.py login --phone 手机号 --code 短信码
+joyrun login --phone 手机号 --code 短信码
 ```
 
 新登录会把手机端挤下线，跑完重登 App 即可。

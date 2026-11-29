@@ -8,8 +8,8 @@ from hashlib import md5
 
 import pytest
 
-import joyrun as J
-import track_check
+from joyrun_fake import cli as J
+from joyrun_fake import track_check
 
 
 def _ref_record():

@@ -22,7 +22,7 @@ track_check.py — 跑步轨迹「人类可跑性」校验
 import json
 import math
 
-from geo_math import angle_diff, bearing_rad, haversine_m, percentiles, seg_cross, seg_intersection
+from .geo_math import angle_diff, bearing_rad, haversine_m, percentiles, seg_cross, seg_intersection
 
 
 # ────────────────────────── 结果容器 ──────────────────────────

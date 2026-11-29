@@ -31,11 +31,11 @@
 
 ```bash
 # 只生成不上传，查看完整校验报告
-python joyrun.py fake --synthetic --distance 5.0 --pace 5.5 \
+joyrun fake --synthetic --distance 5.0 --pace 5.5 \
     --start "2026-11-08 07:30" --lat 39.9855 --lon 116.3066 --dry
 
 # 逐段物理量诊断
-python analyze_track.py fake_payload.json
+joyrun-analyze fake_payload.json
 
 # 离线冒烟测试（不触网、不需要账号）
 pytest

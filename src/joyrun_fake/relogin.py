@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""relogin.py — 换一个新手机号登录，旧会话自动备份、失败自动回滚。
+"""joyrun_fake.relogin — 换一个新手机号登录，旧会话自动备份、失败自动回滚。
 
-为什么单独一个脚本：`joyrun.py login` 只会覆盖 joyrun_login.json，
+为什么单独一个命令：`joyrun login` 只会覆盖 joyrun_login.json，
 换号时旧会话（uid/sid）就没了；而新号登录会挤掉手机端，需要能退回旧号。
 
 用法：
-    python relogin.py --phone 13900000000 --code 123456
-    python relogin.py                                   # 交互输入手机号 / 验证码
-    python relogin.py --cache joyrun_login_b.json       # 多号并存，各存各的缓存
-    python relogin.py --rollback                        # 手动退回上一次备份
+    joyrun-relogin --phone 13900000000 --code 123456
+    joyrun-relogin                                # 交互输入手机号 / 验证码
+    joyrun-relogin --cache joyrun_login_b.json    # 多号并存，各存各的缓存
+    joyrun-relogin --rollback                     # 手动退回上一次备份
 
 短信码从哪来：在悦跑圈 App「我的 → 登录」里点获取验证码，
 手机收到 4~6 位数字后 5 分钟内填进来（本项目没有发码接口，只有验码登录）。
@@ -25,7 +25,7 @@ import os
 import shutil
 import sys
 
-from joyrun import LOGIN_CACHE, JoyrunClient
+from .cli import LOGIN_CACHE, JoyrunClient
 
 
 def mask(s, keep=4):
@@ -93,7 +93,7 @@ def main():
         shutil.copy2(cache, bak)
         with open(bak, encoding="utf-8") as f:
             old = json.load(f)
-        print(f"[*] 旧会话已备份 → {bak}（uid={old.get('uid')}，回滚：python relogin.py --rollback）")
+        print(f"[*] 旧会话已备份 → {bak}（uid={old.get('uid')}，回滚：joyrun-relogin --rollback）")
     else:
         print(f"[*] {cache} 不存在，本次是首次登录")
 

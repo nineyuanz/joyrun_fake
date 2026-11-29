@@ -53,8 +53,8 @@
 单独校验已有文件：
 
 ```bash
-python joyrun.py check fake_payload.json
-python joyrun.py check joyrun_ref.json       # export 导出的历史记录，逐条判定
+joyrun check fake_payload.json
+joyrun check joyrun_ref.json       # export 导出的历史记录，逐条判定
 ```
 
 **模板也会被校验**：用历史记录做模板时，若模板本身带圈间瞬移，会先把模板
@@ -105,7 +105,7 @@ payload 带内部字段 `durations`（不上传）；校验真实 runrecord 时�
 结果按区域缓存 7 天到 `.osm_cache/`。
 
 ```bash
-python joyrun.py check fake_payload.json --geo     # 物理 + 地理一起查
+joyrun check fake_payload.json --geo     # 物理 + 地理一起查
 ```
 
 ## 四、使用建议

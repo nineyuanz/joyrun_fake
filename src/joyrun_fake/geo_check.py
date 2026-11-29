@@ -19,7 +19,16 @@ import time
 
 import requests
 
-from geo_math import M_PER_DEG_LAT, haversine_m, m_per_deg_lon, point_in_poly, seg_cross, seg_dist, seg_intersection, xy
+from .geo_math import (
+    M_PER_DEG_LAT,
+    haversine_m,
+    m_per_deg_lon,
+    point_in_poly,
+    seg_cross,
+    seg_dist,
+    seg_intersection,
+    xy,
+)
 
 OVERPASS = [
     "https://overpass.openstreetmap.fr/api/interpreter",   # 全球数据，实测最稳
@@ -336,7 +345,7 @@ def check_route(pts, radius_m=None, off_net_m=18.0, max_bld=0, max_water=0,
 
 
 def check_geo(payload, **kw):
-    from track_check import parse_content
+    from .track_check import parse_content
     return check_route(parse_content(payload.get("content", "")), **kw)
 
 
@@ -491,7 +500,7 @@ out geom;"""
 if __name__ == "__main__":
     import sys
 
-    from track_check import parse_content
+    from .track_check import parse_content
     for path in sys.argv[1:]:
         for enc in ("utf-8", "gbk"):
             try:

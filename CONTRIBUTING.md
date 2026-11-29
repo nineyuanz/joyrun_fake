@@ -5,8 +5,7 @@
 ## 环境
 
 - Python 3.9+
-- 依赖：`pip install -r requirements-dev.txt`
-- 可选：`pip install -e .` 安装 `joyrun` 命令
+- 一条命令装齐（含 dev 依赖和 `joyrun` 命令）：`pip install -e ".[dev]"`
 
 ## 开发流程
 
